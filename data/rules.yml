@@ -1,0 +1,60 @@
+version: '3.1'
+
+rules:
+
+- rule: Say goodbye anytime the user says goodbye
+  steps:
+  - intent: goodbye
+  - action: action_llm
+
+
+#- rule: answer questions about who u r
+#  steps:
+#  - intent: bot_identify
+#  - action: utter_iamabot
+
+- rule: answer questions about creation
+  steps:
+    - intent: bot_creation
+    - action: action_llm
+
+- rule: Say goodmorning
+  steps:
+  - intent: goodmorning
+  - action: action_llm
+
+
+- rule: greet
+  steps:
+  - intent: greet
+  - action: action_llm
+
+- rule: greet question
+  steps:
+  - intent: greet_question
+  - action: action_llm
+
+- rule: thanks
+  steps:
+  - intent: thanks
+  - action: action_llm
+
+- rule: answer good
+  steps:
+  - intent: good
+  - action: action_llm
+
+- rule: answer bad
+  steps:
+  - intent: bad
+  - action: action_llm
+
+- rule: answer not my job
+  steps:
+  - intent: out_of_scope
+  - action: action_llm
+
+- rule: out of scope
+  steps:
+    - intent: nlu_fallback
+    - action: action_llm
