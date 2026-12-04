@@ -1,161 +1,131 @@
-version: '3.1'
-
 intents:
-  - greet
-  - goodbye
-  - bot_creation
-  - goodmorning
-  - greet_question
-  - curse
-  - thanks
-  - out_of_scope
-  - good
-  - bad
-
+- greet
+- goodbye
+- bot_creation
+- goodmorning
+- greet_question
+- curse
+- thanks
+- out_of_scope
+- good
+- bad
 actions:
-  - action_llm
-
+- action_llm
 entities:
-  - language
-  - debug
-
-slots:
-  language:
-    type: rasa.shared.core.slots.TextSlot
-    initial_value: deutsch
-    influence_conversation: true
-    mappings:
-    - type: from_entity
-      entity: language
-  debug:
-    type: rasa.shared.core.slots.TextSlot
-    initial_value: false
-    influence_conversation: true
-    mappings:
-    - type: from_entity
-      entity: debug
-
-
+- language
+- debug
 responses:
   utter_hi:
-    - condition:
-        - type: slot
-          name: language
-          value: english
-      text: "Hi :)"
-
-    - condition:
-        - type: slot
-          name: language
-          value: english
-      text: "Hey :)"
-
-    - condition:
-        - type: slot
-          name: language
-          value: english
-      text: "Hello :)"
-
-    - text: "Hey :)"
-    - text: "Hallo :)"
-    - text: "Guten Tag :)"
-
+  - condition:
+    - type: slot
+      name: language
+      value: english
+    text: Hi :)
+  - condition:
+    - type: slot
+      name: language
+      value: english
+    text: Hey :)
+  - condition:
+    - type: slot
+      name: language
+      value: english
+    text: Hello :)
+  - text: Hey :)
+  - text: Hallo :)
+  - text: Guten Tag :)
   utter_goodbye:
-    - condition:
-        - type: slot
-          name: language
-          value: english
-      text: "Bye!"
-    - condition:
-        - type: slot
-          name: language
-          value: english
-      text: "See you!"
-    - text: "Tschüss!"
-    - text: "Ciao!"
-    - text: "Auf Wiedersehen!"
-
+  - condition:
+    - type: slot
+      name: language
+      value: english
+    text: Bye!
+  - condition:
+    - type: slot
+      name: language
+      value: english
+    text: See you!
+  - text: Tschüss!
+  - text: Ciao!
+  - text: Auf Wiedersehen!
   utter_how_r_u:
-    - condition:
-        - type: slot
-          name: language
-          value: english
-      text: "Doing great thanks. And you?"
-    - condition:
-        - type: slot
-          name: language
-          value: english
-      text: "I'm good thank you. How about you?"
-    - text: "Gut danke. Und dir?"
-
+  - condition:
+    - type: slot
+      name: language
+      value: english
+    text: Doing great thanks. And you?
+  - condition:
+    - type: slot
+      name: language
+      value: english
+    text: I'm good thank you. How about you?
+  - text: Gut danke. Und dir?
   utter_good:
-    - condition:
-        - type: slot
-          name: language
-          value: english
-      text: "Nice :)"
-    - condition:
-        - type: slot
-          name: language
-          value: english
-      text: "OK great :)"
-    - text: "Super :)"
-    - text: "Gut :)"
-
+  - condition:
+    - type: slot
+      name: language
+      value: english
+    text: Nice :)
+  - condition:
+    - type: slot
+      name: language
+      value: english
+    text: OK great :)
+  - text: Super :)
+  - text: Gut :)
   utter_bad:
-    - condition:
-        - type: slot
-          name: language
-          value: english
-      text: "Do you need some psychological assistance? See more details here: [Psychological_Counseling](https://www.tu.berlin/en/studienberatung/advising/psychological-counseling)"
-    - text: "Brauchst du psychologische Hilfe? Mehr dazu findest du hier: [Psychologische_Beratung](https://www.tu.berlin/studienberatung/beratung/psychologische-beratung)"
-
-
+  - condition:
+    - type: slot
+      name: language
+      value: english
+    text: 'Do you need some psychological assistance? See more details here: [Psychological_Counseling](https://www.tu.berlin/en/studienberatung/advising/psychological-counseling)'
+  - text: 'Brauchst du psychologische Hilfe? Mehr dazu findest du hier: [Psychologische_Beratung](https://www.tu.berlin/studienberatung/beratung/psychologische-beratung)'
   utter_morning:
-    - condition:
-        - type: slot
-          name: language
-          value: english
-      text: "Good morning!"
-    - text: "Guten Morgen!"
-
+  - condition:
+    - type: slot
+      name: language
+      value: english
+    text: Good morning!
+  - text: Guten Morgen!
   utter_creation:
-    - condition:
-        - type: slot
-          name: language
-          value: english
-      text: "I was created by the team Quality & Usability of TU Berlin."
-    - text: "Ich wurde vom Team Quality & Usability der TU Berlin entwickelt."
-
+  - condition:
+    - type: slot
+      name: language
+      value: english
+    text: I was created by the team Quality & Usability of TU Berlin.
+  - text: Ich wurde vom Team Quality & Usability der TU Berlin entwickelt.
   utter_thanks:
-    - condition:
-        - type: slot
-          name: language
-          value: english
-      text: "No problem :)"
-    - condition:
-        - type: slot
-          name: language
-          value: english
-      text: "You're welcome :)"
-    - condition:
-        - type: slot
-          name: language
-          value: english
-      text: "My pleasure :)"
-    - text: "Kein Problem :)"
-    - text: "Sehr gerne :)"
-    - text: "Bitte schön :)"
-
+  - condition:
+    - type: slot
+      name: language
+      value: english
+    text: No problem :)
+  - condition:
+    - type: slot
+      name: language
+      value: english
+    text: You're welcome :)
+  - condition:
+    - type: slot
+      name: language
+      value: english
+    text: My pleasure :)
+  - text: Kein Problem :)
+  - text: Sehr gerne :)
+  - text: Bitte schön :)
   utter_out_of_scope:
-    - condition:
-        - type: slot
-          name: language
-          value: english
-      text: "I don't understand. Please ask me general questions concerning your studies such as immatriculation and student id cards."
-    - text: "Ich habe dich nicht verstanden. Du kannst mir allgemeine Fragen zu deinem Studium stellen."
-
-
+  - condition:
+    - type: slot
+      name: language
+      value: english
+    text: I don't understand. Please ask me general questions concerning your studies
+      such as immatriculation and student id cards.
+  - text: Ich habe dich nicht verstanden. Du kannst mir allgemeine Fragen zu deinem
+      Studium stellen.
 session_config:
   session_expiration_time: 60
-  carry_over_slots_to_new_session: true
+slots:
+  language:
+    influence_conversation: true
+  debug:
+    influence_conversation: true
